@@ -1,134 +1,138 @@
-\# MAC5013 Cloud Computing Final Project
+# MAC5013 Cloud Computing Final Project
 
+## Student Information
 
+- **Name:** Khor Cai Ling
+- **Student ID:** 26128900
+- **Module:** MAC5013 Cloud Computing
+- **Programme:** Master in Advanced Computing
+- **University:** Sunway University
+- **AWS Region:** US East (N. Virginia) — us-east-1
 
-\## Project Overview
+## 1. Project Overview
 
+This project focuses on the migration and optimisation of a multi-tier inventory application using Amazon Web Services (AWS). The implementation covers application deployment, performance evaluation, scalability, security, compliance and cost management.
 
+The baseline and enhanced configurations were evaluated to identify improvements and limitations within the AWS Learner Lab environment.
 
-This project implements and evaluates a multi-tier inventory application using Amazon Web Services (AWS). The project covers baseline deployment, performance optimisation, security, compliance and cost estimation.
+## 2. AWS Architecture
 
+The project uses the following AWS services:
 
+- Amazon EC2
+- Application Load Balancer
+- EC2 Auto Scaling
+- Amazon RDS for MySQL
+- Amazon Virtual Private Cloud
+- AWS Secrets Manager
+- AWS Identity and Access Management
+- Amazon CloudWatch
+- AWS CloudTrail
+- Amazon S3
+- AWS CloudFormation
+- AWS Pricing Calculator
 
-\## AWS Architecture
+## 3. Project Implementation
 
+### Part A — Baseline Deployment
 
+The inventory application was deployed using EC2, an Application Load Balancer, an Auto Scaling group and an Amazon RDS MySQL database. Database credentials were managed through AWS Secrets Manager.
 
-\- Amazon EC2 application servers
+### Part B — Performance and Resilience
 
-\- Application Load Balancer
+ApacheBench and curl were used to evaluate application response times, concurrent requests and caching behaviour. Auto Scaling activities and CloudWatch monitoring were also examined.
 
-\- Amazon EC2 Auto Scaling
+Baseline and optimised performance results are provided in the separate submission evidence package.
 
-\- Amazon RDS for MySQL
+### Part C — Security and Compliance
 
-\- AWS Secrets Manager
+Security measures included network access controls, private database access, credential management and AWS CloudTrail event monitoring.
 
-\- Amazon VPC and security groups
+Certain administrative and recovery operations were restricted by AWS Learner Lab permissions. These limitations are documented in the technical report.
 
-\- Amazon CloudWatch
+### Part D — Cost Optimisation
 
-\- AWS CloudTrail
+AWS Pricing Calculator was used to estimate infrastructure costs in the us-east-1 region. The cost analysis considers compute, database, networking, monitoring and storage services.
 
-\- Amazon S3
+Resource tagging and shutdown procedures were considered to reduce unnecessary expenditure.
 
-\- AWS CloudFormation
+## 4. Repository Structure
 
+| File | Description |
+| --- | --- |
+| IaC/baseline-cloudformation.yaml | Baseline infrastructure template |
+| IaC/enhanced-cloudformation.yaml | Enhanced infrastructure template |
+| IaC/inventory-self-authored.yaml | Application-tier CloudFormation template |
+| Source/Countrydatadump.sql | Inventory database initialisation script |
+| README.md | Project documentation |
 
+## 5. Infrastructure as Code
 
-\## Repository Structure
+AWS CloudFormation was used to represent the infrastructure configuration.
 
+The application-tier template was validated and deployed through the AWS CLI.
 
+- Stack name: Inventory-IaC-Stack
+- Resource name: Inventory-IaC-ASG
+- Deployment status: CREATE_COMPLETE
+- Desired instance capacity during deployment: 0
 
-| Folder | Description |
+The zero-instance configuration demonstrated resource provisioning without launching additional EC2 instances.
 
-|---|---|
+This deployment does not independently demonstrate the operation of the complete application.
 
-| IaC | Baseline, enhanced and self-authored CloudFormation templates and deployment evidence |
+## 6. Template Validation
 
-| Performance | Baseline and optimised benchmark results and cache verification |
+The enhanced infrastructure template can be checked using:
 
-| Compliance | CloudTrail audit evidence |
+```bash
+aws cloudformation validate-template \
+  --template-body file://IaC/enhanced-cloudformation.yaml \
+  --region us-east-1
+```
 
-| Cost | AWS Pricing Calculator estimate |
+The application-tier template can be checked using:
 
-| Screenshots | Implementation and testing evidence |
+```bash
+aws cloudformation validate-template \
+  --template-body file://IaC/inventory-self-authored.yaml \
+  --region us-east-1
+```
 
+Deployment requires valid AWS credentials, appropriate permissions and the referenced AWS resources.
 
+## 7. Supporting Evidence
 
-\## Deployment Instructions
+The separate assignment submission package contains:
 
+- Implementation screenshots
+- Baseline and optimised performance results
+- Caching verification results
+- CloudTrail event history
+- CloudFormation deployment evidence
+- AWS cost estimation
+- Infrastructure templates
+- Database initialisation script
 
+## 8. Security and Limitations
 
-1\. Start the AWS Academy Learner Lab.
+AWS credentials, private SSH keys and database passwords must not be committed to this repository.
 
-2\. Select the US East (N. Virginia) region.
+Raw audit logs and implementation screenshots are maintained separately because they may contain account-specific information.
 
-3\. Review the CloudFormation templates and update environment-specific parameters.
+The repository contains infrastructure templates and the database initialisation script. It does not currently contain the complete PHP application source or executable performance testing scripts.
 
-4\. Configure the required networking, security groups and IAM permissions.
+Some infrastructure configurations depend on existing AWS Learner Lab resources and permissions.
 
-5\. Configure the RDS MySQL database and Secrets Manager integration.
+## 9. References
 
-6\. Deploy the inventory application and configure the Application Load Balancer and Auto Scaling group.
+- [AWS Documentation](https://docs.aws.amazon.com/)
+- [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/)
+- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/)
+- [Amazon RDS](https://docs.aws.amazon.com/rds/)
+- [AWS CloudTrail](https://docs.aws.amazon.com/cloudtrail/)
+- [AWS Pricing Calculator](https://calculator.aws/)
 
-7\. Verify application connectivity and database queries.
+## 10. Academic Purpose
 
-8\. Conduct performance testing and review CloudWatch metrics.
-
-
-
-The exported templates provide architecture references. Full clean-environment deployment has not been verified.
-
-
-
-\## Testing and Validation
-
-
-
-Performance testing was conducted using ApacheBench and curl. Baseline and optimised results are provided in the Performance folder.
-
-
-
-The baseline AWS Academy Capstone achieved 35/35.
-
-
-
-\## Implementation Limitations
-
-
-
-Certain operations were restricted by AWS Academy permissions, including database restoration and selected IAM operations. Outstanding verification requirements are documented in the final technical report.
-
-
-
-\## Security
-
-
-
-AWS credentials, private SSH keys and database passwords must not be committed to the repository. Audit evidence and screenshots must be reviewed and sanitised before public distribution.
-
-
-
-\## Cost Management
-
-
-
-The estimated infrastructure cost is documented in the Cost folder. Unnecessary AWS resources should be stopped or removed after testing to minimise expenditure.
-
-
-
-\## Author
-
-
-
-Khor Cai Ling
-
-
-
-MAC5013 Cloud Computing
-
-
-
-Sunway University
-
+This repository supports the MAC5013 Cloud Computing final project at Sunway University. It documents the infrastructure configuration, implementation approach and evaluation of the AWS inventory application.
