@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Inventory application tier using existing AWS infrastructure
+
+Parameters:
+  DesiredInstances:
+    Type: Number
+    Default: 0
+    AllowedValues:
+      - 0
+      - 1
+
+Resources:
+  InventoryApplicationASG:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    Properties:
+      AutoScalingGroupName: Inventory-IaC-ASG
+      LaunchTemplate:
+        LaunchTemplateId: lt-0199ce8ea19daf5b3
+        Version: '4'
+      VPCZoneIdentifier:
+        - subnet-067aeca320174a95a
+        - subnet-0aafc12ee359f6dea
+      TargetGroupARNs:
+        - arn:aws:elasticloadbalancing:us-east-1:632058263071:targetgroup/Inventory-TG/0f0bb8f7b4cca252
+      MinSize: '0'
+      MaxSize: '1'
+      DesiredCapacity: !Ref DesiredInstances
+      HealthCheckType: EC2
+      HealthCheckGracePeriod: 300
+      Tags:
+        - Key: Name
+          Value: Inventory-IaC-WebServer
+          PropagateAtLaunch: true
+
+Outputs:
+  AutoScalingGroupName:
+    Description: CloudFormation managed application tier
+    Value: !Ref InventoryApplicationASG
