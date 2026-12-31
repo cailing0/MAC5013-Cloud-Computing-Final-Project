@@ -18,3 +18,5 @@ Modified copies:
 - `Performance/partb-results/optimised-t600-c40.txt`
 
 31 December 2026: GitHub archive compared with the reviewed university submission ZIP. README and Repository_README corrected to distinguish the repository from the complete private evidence pack; .gitignore restored; SHA256SUMS regenerated for the actual release. The original raw screenshots and audit/ALB logs remain excluded. No live deployment or push was performed.
+
+31 December 2026: The repository was subsequently made public and signed-out access was verified. This does not establish a complete Git-history security review. Preserve private evidence separately; avoid uploading credentials, raw logs or unreviewed screenshots.

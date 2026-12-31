@@ -51,13 +51,13 @@ Use only an authorized AWS Academy lab account. Review the budget and available 
 - Selected baseline and optimized raw result copies are included; some identifiers were redacted. Unmodified originals are in the private evidence pack.
 - The private evidence pack includes 200 screenshots, two CloudTrail Event History exports and 11 original ALB gzip files (277,624 decoded log entries). These 213 files are intentionally excluded here because they can contain account, network and operational identifiers.
 - P2/K5 logs support the report but do not independently establish scaling-trigger timing or retention compliance. Original P3 raw database test files and modified PHP source were not recovered.
-- K6 timed restore and numerical RPO/RTO remain unverified; C4 complete tagging is unverified.
+- K6 logical restore recorded 0 seconds at whole-second resolution, with 214 matching records and matching table checksums; full numerical RPO/RTO remain unverified; C4 complete tagging is unverified.
 - K7 JSON and K8 settings are proposed configurations, not deployment evidence.
 - Independent clean-start CloudFormation reproduction and the original baseline calculator share URL remain unverified/unavailable, respectively. The revised calculator URL is provided.
 - See the separately submitted report for the full traceability table, cost figures, PDPA discussion and lab budget limitations.
 
 ## Security and submission
 
-Keep this repository private and invite the assessor. Do not commit credentials, private keys, or the original screenshots/audit logs. `Security_Review.txt` summarizes the earlier screening of the **private evidence pack**; it does not certify this repository or guarantee that all sensitive information was detected. `REPOSITORY_REVIEW.md` lists the redacted copies. Preserve original evidence in the separately submitted private ZIP. The report and 10-minute implementation video are separate submission items.
+This repository is public; signed-out access was verified on 31 December 2026, so an assessor does not need a collaborator invitation. The separate original evidence archive must remain private. Public visibility is not a security certification; review the complete Git history before broader circulation. Do not commit credentials, private keys, or the original screenshots/audit logs. `Security_Review.txt` summarizes the earlier screening of the **private evidence pack**; it does not certify this repository or guarantee that all sensitive information was detected. `REPOSITORY_REVIEW.md` lists the redacted copies. Preserve original evidence in the separately submitted private ZIP. The report and 10-minute implementation video are separate submission items.
 
-No new AWS deployment, measurements, live repository push or verification of lecturer access were performed during this documentation update.
+No new AWS deployment or measurements were performed during this documentation update. Public access was verified separately; the full Git history has not been security-audited.
