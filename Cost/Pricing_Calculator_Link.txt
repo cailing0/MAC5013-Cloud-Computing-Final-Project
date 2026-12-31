@@ -1,0 +1,6 @@
+AWS Pricing Calculator (US East, N. Virginia)
+https://calculator.aws/#/estimate?id=22ff21f7688daff1149741dacafbb554a2e4d5ea
+
+Calculator export: USD 62.57/month.
+Separately modelled zonal NAT gateway: USD 33.30/month.
+Adjusted estimate: USD 95.87/month, subject to the assumptions in the report.

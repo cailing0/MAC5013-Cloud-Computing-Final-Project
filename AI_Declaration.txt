@@ -1,0 +1,4 @@
+MAC5013 Cloud Computing Final Project
+Khor Cai Ling (26128900)
+
+I used generative AI to assist with drafting, paraphrasing and organising the report, interpreting benchmark results, reviewing AWS configurations, and preparing example CloudFormation templates and CLI commands. The reported measurements and screenshots are from my own project evidence. I am responsible for checking the results and explaining the submitted work. Proposed and unverified configurations are identified in the report.

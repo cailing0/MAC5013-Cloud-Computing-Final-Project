@@ -1,0 +1,60 @@
+===== OPTIMISED PEAK TEST =====
+Mon Dec 28 03:53:06 UTC 2026
+REDACTED-LOADGEN
+This is ApacheBench, Version 2.3
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://web.archive.org/web/20000304112933/http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking REDACTED-ALB.example.invalid (be patient)
+Completed 400000 requests
+Completed 800000 requests
+Completed 1200000 requests
+Completed 1600000 requests
+Completed 2000000 requests
+Completed 2400000 requests
+Completed 2800000 requests
+Completed 3200000 requests
+Finished 3516382 requests
+
+
+Server Software:        Apache/2.4.72
+Server Hostname:        REDACTED-ALB.example.invalid
+Server Port:            80
+
+Document Path:          /query2.php
+Document Length:        12694 bytes
+
+Concurrency Level:      40
+Time taken for tests:   600.000 seconds
+Complete requests:      3516382
+Failed requests:        2
+   (Connect: 0, Receive: 0, Length: 2, Exceptions: 0)
+Non-2xx responses:      2
+Total transferred:      45224197767 bytes
+Total body sent:        745480616
+HTML transferred:       44636961480 bytes
+Requests per second:    5860.64 [#/sec] (mean)
+Time per request:       6.825 [ms] (mean)
+Time per request:       0.171 [ms] (mean, across all concurrent requests)
+Transfer rate:          73607.09 [Kbytes/sec] received
+                        1213.35 kb/s sent
+                        74820.43 kb/s total
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   1.5      0    1080
+Processing:     1    6   8.4      4     864
+Waiting:        0    6   7.9      3     858
+Total:          1    7   8.6      4    1095
+
+Percentage of the requests served within a certain time (ms)
+  50%      4
+  66%      6
+  75%      8
+  80%     10
+  90%     15
+  95%     20
+  98%     27
+  99%     31
+ 100%   1095 (longest request)
+Mon Dec 28 04:03:10 UTC 2026

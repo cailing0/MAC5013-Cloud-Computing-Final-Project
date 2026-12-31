@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DescribeInventoryDatabase",
+      "Effect": "Allow",
+      "Action": "rds:DescribeDBInstances",
+      "Resource": "arn:aws:rds:us-east-1:000000000000:db:countries-db-final"
+    },
+    {
+      "Sid": "ReadInventoryDatabaseSecret",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-1:000000000000:secret:REPLACE_WITH_SECRET_NAME_AND_SUFFIX"
+    }
+  ]
+}

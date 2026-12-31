@@ -1,7 +1,7 @@
 ---
 Metadata:
   AWSToolsMetrics:
-    IaC_Generator: "arn:aws:cloudformation:us-east-1:632058263071:generatedTemplate/20df3fca-5d14-4c2e-a5f4-32b087e9181f"
+    IaC_Generator: "arn:aws:cloudformation:us-east-1:000000000000:generatedTemplate/20df3fca-5d14-4c2e-a5f4-32b087e9181f"
 Resources:
   CloudWatchAlarmTargetTrackingInventoryASGAlarmHighf1912c4863ff4b2ca5efc687a30d9091:
     UpdateReplacePolicy: "Retain"
@@ -17,10 +17,10 @@ Resources:
       Namespace: "AWS/EC2"
       OKActions: []
       AlarmActions:
-      - "arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling"
+      - "arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling"
       MetricName: "CPUUtilization"
       ActionsEnabled: true
-      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling."
+      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling."
       AlarmName: "TargetTracking-Inventory-ASG-AlarmHigh-f1912c48-63ff-4b2c-a5ef-c687a30d9091"
       Statistic: "Average"
       InsufficientDataActions: []
@@ -103,10 +103,10 @@ Resources:
     DeletionPolicy: "Retain"
     Properties:
       LoadBalancerNames: []
-      ServiceLinkedRoleARN: "arn:aws:iam::632058263071:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+      ServiceLinkedRoleARN: "arn:aws:iam::000000000000:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
       SuspendedProcesses: []
       TargetGroupARNs:
-      - "arn:aws:elasticloadbalancing:us-east-1:632058263071:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
+      - "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
       AvailabilityZoneIds:
       - "use1-az4"
       - "use1-az2"
@@ -162,7 +162,7 @@ Resources:
       AutoScalingGroupName: "Inventory-ASG"
       TrafficSources:
       - Type: "elbv2"
-        Identifier: "arn:aws:elasticloadbalancing:us-east-1:632058263071:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
+        Identifier: "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
       VPCZoneIdentifier:
       - "subnet-067aeca320174a95a"
       - "subnet-0aafc12ee359f6dea"
@@ -207,7 +207,7 @@ Resources:
         Key: "routing.http.x_amzn_tls_kx.enabled"
       - Value: ""
         Key: "connection_logs.s3.bucket"
-      - Value: "aws-cloudtrail-logs-632058263071-0a1934d7"
+      - Value: "aws-cloudtrail-logs-000000000000-0a1934d7"
         Key: "access_logs.s3.bucket"
       - Value: "false"
         Key: "zonal_shift.config.enabled"
@@ -260,7 +260,7 @@ Resources:
       SubnetMappings:
       - SubnetId: "subnet-027cac21d766acc8f"
       - SubnetId: "subnet-01a9efc82c4cf379f"
-  S3BucketAwscloudtraillogs6320582630710a1934d7:
+  S3BucketAwscloudtraillogs0000000000000a1934d7:
     UpdateReplacePolicy: "Retain"
     Type: "AWS::S3::Bucket"
     DeletionPolicy: "Retain"
@@ -271,7 +271,7 @@ Resources:
         IgnorePublicAcls: true
         BlockPublicPolicy: true
         BlockPublicAcls: true
-      BucketName: "aws-cloudtrail-logs-632058263071-0a1934d7"
+      BucketName: "aws-cloudtrail-logs-000000000000-0a1934d7"
       OwnershipControls:
         Rules:
         - ObjectOwnership: "BucketOwnerEnforced"
@@ -315,10 +315,10 @@ Resources:
       Namespace: "AWS/ApplicationELB"
       OKActions: []
       AlarmActions:
-      - "arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling"
+      - "arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling"
       MetricName: "RequestCountPerTarget"
       ActionsEnabled: true
-      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling."
+      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling."
       AlarmName: "TargetTracking-Inventory-ASG-AlarmLow-078b5480-93cd-484b-8cec-e063bcc83df9"
       Statistic: "Sum"
       InsufficientDataActions: []
@@ -353,17 +353,17 @@ Resources:
       - Value: ""
         Key: "routing.http.response.access_control_max_age.header_value"
       Protocol: "HTTP"
-      LoadBalancerArn: "arn:aws:elasticloadbalancing:us-east-1:632058263071:loadbalancer/app/Inventory-ALB/42d90bab82ec8384"
+      LoadBalancerArn: "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/Inventory-ALB/42d90bab82ec8384"
       DefaultActions:
       - Order: 1
-        TargetGroupArn: "arn:aws:elasticloadbalancing:us-east-1:632058263071:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
+        TargetGroupArn: "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
         Type: "forward"
         ForwardConfig:
           TargetGroupStickinessConfig:
             Enabled: false
             DurationSeconds: 3600
           TargetGroups:
-          - TargetGroupArn: "arn:aws:elasticloadbalancing:us-east-1:632058263071:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
+          - TargetGroupArn: "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/Inventory-TG/0f0bb8f7b4cca252"
             Weight: 1
       Port: 80
   CloudWatchAlarmTargetTrackingInventoryASGAlarmLowd4f276366f4b4d869c0f4d3410804219:
@@ -380,10 +380,10 @@ Resources:
       Namespace: "AWS/EC2"
       OKActions: []
       AlarmActions:
-      - "arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling"
+      - "arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling"
       MetricName: "CPUUtilization"
       ActionsEnabled: true
-      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling."
+      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:148cfa10-4cf0-4e0b-873a-5bfcf7616746:autoScalingGroupName/Inventory-ASG:policyName/Inventory-CPU-Scaling."
       AlarmName: "TargetTracking-Inventory-ASG-AlarmLow-d4f27636-6f4b-4d86-9c0f-4d3410804219"
       Statistic: "Average"
       InsufficientDataActions: []
@@ -406,10 +406,10 @@ Resources:
       Namespace: "AWS/ApplicationELB"
       OKActions: []
       AlarmActions:
-      - "arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling"
+      - "arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling"
       MetricName: "RequestCountPerTarget"
       ActionsEnabled: true
-      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:632058263071:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling."
+      AlarmDescription: "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:us-east-1:000000000000:scalingPolicy:5850b83c-22a9-482e-80dc-8d5ad9dcc596:autoScalingGroupName/Inventory-ASG:policyName/Inventory-Request-Scaling."
       AlarmName: "TargetTracking-Inventory-ASG-AlarmHigh-2d50577a-200f-4223-9240-a5cd5e8b64fb"
       Statistic: "Sum"
       InsufficientDataActions: []

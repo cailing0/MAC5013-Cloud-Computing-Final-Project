@@ -1,0 +1,14 @@
+{
+    "StackResourceSummaries": [
+        {
+            "LogicalResourceId": "InventoryApplicationASG",
+            "PhysicalResourceId": "Inventory-IaC-ASG",
+            "ResourceType": "AWS::AutoScaling::AutoScalingGroup",
+            "LastUpdatedTimestamp": "2026-12-30T13:40:08.582000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        }
+    ]
+}

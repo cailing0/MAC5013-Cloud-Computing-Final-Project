@@ -1,0 +1,2 @@
+an initial WAF limit of 2,000 requests per five minutes per source IP is proposed, starting with Count mode and moving to Block only after checking legitimate shared-IP traffic. WAF creation was also denied during the CloudFront attempt (Figure C.37); the optional rule remains proposed, not deployed. These controls are proposed rather than deployed.
+Source: latest report section 8. Not deployed. No original Web ACL JSON located.

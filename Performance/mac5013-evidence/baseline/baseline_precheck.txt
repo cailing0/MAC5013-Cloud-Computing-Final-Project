@@ -1,0 +1,45 @@
+This is ApacheBench, Version 2.3
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://web.archive.org/web/20000304112933/http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking REDACTED-ALB.example.invalid (be patient).....done
+
+
+Server Software:        Apache/2.4.72
+Server Hostname:        REDACTED-ALB.example.invalid
+Server Port:            80
+
+Document Path:          /query2.php
+Document Length:        10241 bytes
+
+Concurrency Level:      2
+Time taken for tests:   3.035 seconds
+Complete requests:      20
+Failed requests:        0
+Total transferred:      207880 bytes
+Total body sent:        4240
+HTML transferred:       204820 bytes
+Requests per second:    6.59 [#/sec] (mean)
+Time per request:       303.494 [ms] (mean)
+Time per request:       151.747 [ms] (mean, across all concurrent requests)
+Transfer rate:          66.89 [Kbytes/sec] received
+                        1.36 kb/s sent
+                        68.25 kb/s total
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.0      0       0
+Processing:   214  268  47.8    259     440
+Waiting:      212  266  47.8    257     438
+Total:        214  269  47.8    260     440
+
+Percentage of the requests served within a certain time (ms)
+  50%    260
+  66%    266
+  75%    282
+  80%    289
+  90%    325
+  95%    440
+  98%    440
+  99%    440
+ 100%    440 (longest request)

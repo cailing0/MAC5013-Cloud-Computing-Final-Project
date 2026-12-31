@@ -21,7 +21,7 @@ Resources:
         - subnet-067aeca320174a95a
         - subnet-0aafc12ee359f6dea
       TargetGroupARNs:
-        - arn:aws:elasticloadbalancing:us-east-1:632058263071:targetgroup/Inventory-TG/0f0bb8f7b4cca252
+        - arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/Inventory-TG/0f0bb8f7b4cca252
       MinSize: '0'
       MaxSize: '1'
       DesiredCapacity: !Ref DesiredInstances

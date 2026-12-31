@@ -1,138 +1,39 @@
 # MAC5013 Cloud Computing Final Project
 
-## Student Information
+AWS Academy inventory application revision. This repository is a reviewed companion to the private university evidence ZIP, not a complete standalone application distribution.
 
-- **Name:** Khor Cai Ling
-- **Student ID:** 26128900
-- **Module:** MAC5013 Cloud Computing
-- **Programme:** Master in Advanced Computing
-- **University:** Sunway University
-- **AWS Region:** US East (N. Virginia) — us-east-1
+## Results
+Q2 POST workload, concurrency 40, approximately 600 seconds: baseline p95 2,560 ms and 32.28 requests/s; revised p95 20 ms and 5,860.64 requests/s. Non-2xx counts: 11,574 of 19,368 versus 2 of 3,516,382. ApacheBench failed-request counts and non-2xx counts may overlap; do not add them blindly. Results apply to this workload only.
 
-## 1. Project Overview
+Estimated monthly cost: USD 62.57 calculator subtotal plus USD 33.30 modelled NAT gateway = USD 95.87, under the USD 100 normal-operation cap. Variable usage and taxes may change the total. This is not actual lab spend.
 
-This project focuses on the migration and optimisation of a multi-tier inventory application using Amazon Web Services (AWS). The implementation covers application deployment, performance evaluation, scalability, security, compliance and cost management.
+## Repository guide
+- `IaC/`: baseline and generated historical templates, self-authored application-tier template and original stack-resource summary. Historical templates are not standalone deployment instructions.
+- `Source/`: original country SQL dump; modified PHP source was not available.
+- `Performance/`: benchmark outputs, POST bodies and scripts. Some repository copies redact endpoint/host identifiers; original raw files remain in the private evidence ZIP.
+- `Cost/`: saved calculator CSV and share link (not live revalidated).
+- `Compliance/`: proposed K7 policy and K8 settings, neither deployed.
+- `AI_Declaration.txt`: original declaration; AI also assisted with this repository packaging and README.
 
-The baseline and enhanced configurations were evaluated to identify improvements and limitations within the AWS Learner Lab environment.
+## Deployment: application tier only
+Prerequisites: authorised AWS CLI session in us-east-1, existing VPC/private subnets, working launch template version 4 (with application code, instance profile and database connectivity), existing target group and ALB, available RDS database and Secrets Manager configuration. The self-authored template contains environment-specific IDs and a redacted account number. Replace the launch template ID, subnet IDs and target group ARN with verified values from your own lab in a local copy. Do not deploy the historical generated template as a new stack. Check existing stack and ASG names for conflicts. The original stack was Inventory-IaC-Stack; its resource summary shows CREATE_COMPLETE. Later functional testing is documented in the report; independent clean-start reproduction is not established.
 
-## 2. AWS Architecture
-
-The project uses the following AWS services:
-
-- Amazon EC2
-- Application Load Balancer
-- EC2 Auto Scaling
-- Amazon RDS for MySQL
-- Amazon Virtual Private Cloud
-- AWS Secrets Manager
-- AWS Identity and Access Management
-- Amazon CloudWatch
-- AWS CloudTrail
-- Amazon S3
-- AWS CloudFormation
-- AWS Pricing Calculator
-
-## 3. Project Implementation
-
-### Part A — Baseline Deployment
-
-The inventory application was deployed using EC2, an Application Load Balancer, an Auto Scaling group and an Amazon RDS MySQL database. Database credentials were managed through AWS Secrets Manager.
-
-### Part B — Performance and Resilience
-
-ApacheBench and curl were used to evaluate application response times, concurrent requests and caching behaviour. Auto Scaling activities and CloudWatch monitoring were also examined.
-
-Baseline and optimised performance results are provided in the separate submission evidence package.
-
-### Part C — Security and Compliance
-
-Security measures included network access controls, private database access, credential management and AWS CloudTrail event monitoring.
-
-Certain administrative and recovery operations were restricted by AWS Learner Lab permissions. These limitations are documented in the technical report.
-
-### Part D — Cost Optimisation
-
-AWS Pricing Calculator was used to estimate infrastructure costs in the us-east-1 region. The cost analysis considers compute, database, networking, monitoring and storage services.
-
-Resource tagging and shutdown procedures were considered to reduce unnecessary expenditure.
-
-## 4. Repository Structure
-
-| File | Description |
-| --- | --- |
-| IaC/baseline-cloudformation.yaml | Baseline infrastructure template |
-| IaC/enhanced-cloudformation.yaml | Enhanced infrastructure template |
-| IaC/inventory-self-authored.yaml | Application-tier CloudFormation template |
-| Source/Countrydatadump.sql | Inventory database initialisation script |
-| README.md | Project documentation |
-
-## 5. Infrastructure as Code
-
-AWS CloudFormation was used to represent the infrastructure configuration.
-
-The application-tier template was validated and deployed through the AWS CLI.
-
-- Stack name: Inventory-IaC-Stack
-- Resource name: Inventory-IaC-ASG
-- Deployment status: CREATE_COMPLETE
-- Desired instance capacity during deployment: 0
-
-The zero-instance configuration demonstrated resource provisioning without launching additional EC2 instances.
-
-This deployment does not independently demonstrate the operation of the complete application.
-
-## 6. Template Validation
-
-The enhanced infrastructure template can be checked using:
+From the repository root, after preparing the local copy `IaC/application-tier.local.yaml`:
 
 ```bash
-aws cloudformation validate-template \
-  --template-body file://IaC/enhanced-cloudformation.yaml \
-  --region us-east-1
+aws sts get-caller-identity
+aws cloudformation validate-template --template-body file://IaC/application-tier.local.yaml --region us-east-1
+aws cloudformation deploy --template-file IaC/application-tier.local.yaml --stack-name Inventory-IaC-Stack --parameter-overrides DesiredInstances=0 --region us-east-1 --no-execute-changeset
 ```
+Review the change set before execution. Only if authorised and within budget, execute the reviewed change set, then deploy an update with `DesiredInstances=1` (omit `--no-execute-changeset`). Verify stack events, ASG instance status, target health and correct Q2 response through the ALB. Capture UTC timestamps and resource ARNs. Return desired capacity to zero when finished, using a reviewed stack update. Zero capacity does not stop charges for other resources. Do not run these commands solely for evidence collection if the lab budget is exhausted.
 
-The application-tier template can be checked using:
+AWS CLI reference: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html
 
-```bash
-aws cloudformation validate-template \
-  --template-body file://IaC/inventory-self-authored.yaml \
-  --region us-east-1
-```
+## Performance reproduction
+Use an authorised load generator with Bash, curl and ApacheBench (httpd-tools on Amazon Linux). Verify the correct Q2 response before testing. From `Performance/`, run `bash reproduce-q2.sh http://YOUR-ALB/query2.php baseline` and repeat with `optimised` after the revision. The helper is reconstructed, not the exact final benchmark command. It requests 600 seconds at concurrency 40; verify duration and raw results. `PartB-peak.sh` is historical, contains redacted host/endpoint values and a 3-million request ceiling, and is not the final test script. Do not execute it as supplied.
 
-Deployment requires valid AWS credentials, appropriate permissions and the referenced AWS resources.
+## Compliance and limitations
+K6 timed restore and numerical RPO/RTO, C4 full tagging, independent clean-start deployment, original baseline pricing link, supplementary ALB gzip logs and modified PHP files are not verified or not supplied. K7 attachment was denied; the policy is a report-derived proposal with redacted resource identifiers. Validate IAM action/resource support and test allowed and denied calls before production use. K8 is a proposed 2,000 requests per five minutes per source IP, initially Count, then Block after validation; original Web ACL JSON unavailable. Test legitimate shared-IP traffic and controlled abusive traffic before enforcement. No new AWS deployment or measurements were performed during packaging.
 
-## 7. Supporting Evidence
-
-The separate assignment submission package contains:
-
-- Implementation screenshots
-- Baseline and optimised performance results
-- Caching verification results
-- CloudTrail event history
-- CloudFormation deployment evidence
-- AWS cost estimation
-- Infrastructure templates
-- Database initialisation script
-
-## 8. Security and Limitations
-
-AWS credentials, private SSH keys and database passwords must not be committed to this repository.
-
-Raw audit logs and implementation screenshots are maintained separately because they may contain account-specific information.
-
-The repository contains infrastructure templates and the database initialisation script. It does not currently contain the complete PHP application source or executable performance testing scripts.
-
-Some infrastructure configurations depend on existing AWS Learner Lab resources and permissions.
-
-## 9. References
-
-- [AWS Documentation](https://docs.aws.amazon.com/)
-- [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/)
-- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/)
-- [Amazon RDS](https://docs.aws.amazon.com/rds/)
-- [AWS CloudTrail](https://docs.aws.amazon.com/cloudtrail/)
-- [AWS Pricing Calculator](https://calculator.aws/)
-
-## 10. Academic Purpose
-
-This repository supports the MAC5013 Cloud Computing final project at Sunway University. It documents the infrastructure configuration, implementation approach and evaluation of the AWS inventory application.
+## Sharing
+Keep the full private evidence ZIP separate. Do not publish screenshots, raw CloudTrail exports, credentials or private keys. Review staged changes and repository history before sharing; ensure the examiner has access. See `REPOSITORY_REVIEW.md` for redactions and limitations.

@@ -1,0 +1,22 @@
+﻿Estimate summary
+Upfront cost,Monthly cost,Total 12 months cost,Currency
+0,62.56999999999999,750.84,USD
+,,* Includes upfront cost
+
+
+Detailed Estimate
+Group hierarchy,Region,Description,Service,Upfront,Monthly,First 12 months total,Currency,Status,Configuration summary
+My Estimate,US East (N. Virginia),Inventory Web Servers - Normal Workload,Amazon EC2 ,0,18.216,218.59,USD,,"Tenancy (Shared Instances), Operating system (Linux), Workload (Consistent, Number of instances: 2), Advance EC2 instance (t2.micro), Pricing strategy (On-Demand Utilization: 100 %Utilized/Month), Enable monitoring (disabled), EBS Storage amount (8 GB), DT Inbound: Not selected (0 TB per month), DT Outbound: Not selected (0 TB per month), DT Intra-Region: (0 TB per month)"
+My Estimate,US East (N. Virginia),Inventory Database - countries-db-final,Amazon RDS for MySQL,0,14.71,176.52,USD,,"Storage amount (20 GB), Storage for each RDS instance (General Purpose SSD (gp3)), Nodes (1), Instance type (db.t3.micro), Utilization (On-Demand only) (100 %Utilized/Month), Deployment option (Single-AZ), Pricing strategy (OnDemand)"
+My Estimate,US East (N. Virginia),Inventory Application Load Balancer,Application Load Balancer,0,17.009999999999998,204.12,USD,,Number of Application Load Balancers (1)
+My Estimate,US East (N. Virginia),Inventory Database Credentials,AWS Secrets Manager,0,0.45,5.40,USD,,"Number of secrets (1), Average duration of each secret (30 days), Number of API calls (10000 per month)"
+My Estimate,US East (N. Virginia),Inventory Monitoring and Alarms,Amazon CloudWatch,0,0.9045,10.85,USD,,"Number of mobile OTEL events and spans or spans per visit (70), Mobile sampling rate (1), Number of Metrics (includes detailed and custom metrics) (0), Number of Dashboards (1), Number of Standard Resolution Alarm Metrics (4), Number of composite alarms (0), Number of alarms defined with a Metrics Insights query (0), Average number of metrics scanned by each Metrics Insights query (0), Number of High Resolution Alarm Metrics (0), Standard Logs: Data Ingested (1 GB), Infrequent Access Logs: Data Ingested (0 GB), Standard Logs Delivered to CloudWatch Logs (0 GB), Infrequent Access Logs Delivered to CloudWatch Logs (0 GB), Logs Delivered to S3: Data Ingested (0 GB)"
+My Estimate,US East (N. Virginia),Inventory Audit Trail,AWS CloudTrail,0,0,0.00,USD,,"Management events units (millions), Management event trails (1), Read management trails (1), Data events units (millions), S3 trails (0), Lambda trails (0), Network activity events units (millions), Network activity event trails (0), Insight events units (millions), Number of trails and/or event data stores where Insights events are enabled (0), Number of management events (0.01 per month), Read management events (0.005 per month), S3 operations (0 per month), Lambda data events (0 per month), Number of network activity events (0 per month), Total number of management API calls (both read and write) to be analyzed for unusual activity (0 per month)"
+My Estimate,US East (N. Virginia),Inventory Audit Log Storage,S3 Standard,0,0.33,3.96,USD,,"S3 Standard storage (12 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (10000), GET, SELECT, and all other requests from S3 Standard (1000), Data returned by S3 Select (0 GB per month), Data scanned by S3 Select (0 GB per month)"
+My Estimate,US East (N. Virginia),Inventory Audit Log Storage,Data Transfer,0,0,0.00,USD,,
+My Estimate,US East (N. Virginia),Inventory Network Infrastructure,Public IPv4 Address,0,10.95,131.40,USD,,"Number of In-use public IPv4 addresses (3), Number of Idle public IPv4 addresses (0)"
+
+
+
+Acknowledgement
+"* AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services."
