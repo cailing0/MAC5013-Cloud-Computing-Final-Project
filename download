@@ -1,0 +1,17 @@
+# Never commit credentials, secrets, or private submission evidence.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+credentials
+credentials.csv
+secrets.json
+Screenshots/
+Compliance/event_history*.json
+Performance/P2-ALB-Raw-Logs/
+*.log.gz
+*.zip
+__pycache__/

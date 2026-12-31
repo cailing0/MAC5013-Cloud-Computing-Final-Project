@@ -1,138 +1,63 @@
 # MAC5013 Cloud Computing Final Project
 
-## Student Information
+Khor Cai Ling | Student ID 26128900 | Sunway University
+AWS lab region: us-east-1.
 
-- **Name:** Khor Cai Ling
-- **Student ID:** 26128900
-- **Module:** MAC5013 Cloud Computing
-- **Programme:** Master in Advanced Computing
-- **University:** Sunway University
-- **AWS Region:** US East (N. Virginia) — us-east-1
+This repository contains the reviewed deployment artifacts and selected evidence for the inventory application. The **separate private university evidence pack** is `26128900_Khor_Cai_Ling_MAC5013_Final_Evidence_Reviewed.zip` (246 files). This repository is not the full evidence archive.
 
-## 1. Project Overview
+## Repository contents
 
-This project focuses on the migration and optimisation of a multi-tier inventory application using Amazon Web Services (AWS). The implementation covers application deployment, performance evaluation, scalability, security, compliance and cost management.
+| Path | Purpose |
+|---|---|
+| IaC/ | Baseline, enhanced and self-authored application-tier CloudFormation templates; deployment evidence |
+| Performance/ | Selected baseline/revised load-test outputs, earlier peak-test script and reconstructed reproduction helper |
+| Cost/ | Revised Pricing Calculator estimate and share URL |
+| Compliance/ | Proposed K7 policy and K8 settings (not deployed) |
+| Source/Countrydatadump.sql | Database initialization |
+| AI_Declaration.txt | AI use disclosure |
+| Evidence_Index.csv | Index of the separate private evidence pack; some indexed paths are not in this repository |
+| SHA256SUMS.txt | Checksums of the files in this repository release, excluding the manifest itself |
 
-The baseline and enhanced configurations were evaluated to identify improvements and limitations within the AWS Learner Lab environment.
+## Deployment and reproduction
 
-## 2. AWS Architecture
+Use only an authorized AWS Academy lab account. Review the budget and available permissions first. The self-authored template creates an Auto Scaling group and depends on an existing launch template, subnets and target group. The historical deployment evidence records CREATE_COMPLETE; desired capacity was zero. This does not independently establish full application operation or clean-start deployment.
 
-The project uses the following AWS services:
+1. Inspect `IaC/inventory-self-authored.yaml`. Replace the redacted account number and account-specific resource identifiers with the equivalents from your authorized lab. Do not put credentials into the template. Confirm the launch template version, subnet IDs and target group ARN in the console.
+2. Validate your local adapted template:
 
-- Amazon EC2
-- Application Load Balancer
-- EC2 Auto Scaling
-- Amazon RDS for MySQL
-- Amazon Virtual Private Cloud
-- AWS Secrets Manager
-- AWS Identity and Access Management
-- Amazon CloudWatch
-- AWS CloudTrail
-- Amazon S3
-- AWS CloudFormation
-- AWS Pricing Calculator
+   ```bash
+   aws cloudformation validate-template --template-body file://IaC/inventory-self-authored.yaml --region us-east-1
+   ```
 
-## 3. Project Implementation
+3. If permitted, deploy the adapted template with zero desired instances, after checking whether the stack and named Auto Scaling group already exist to avoid a conflict:
 
-### Part A — Baseline Deployment
+   ```bash
+   aws cloudformation deploy --template-file IaC/inventory-self-authored.yaml --stack-name Inventory-IaC-Stack --parameter-overrides DesiredInstances=0 --region us-east-1
+   aws cloudformation describe-stack-resources --stack-name Inventory-IaC-Stack --region us-east-1
+   ```
 
-The inventory application was deployed using EC2, an Application Load Balancer, an Auto Scaling group and an Amazon RDS MySQL database. Database credentials were managed through AWS Secrets Manager.
+   Validation does not prove deployment will succeed. Existing dependencies and permissions are required; do not delete or change existing lab resources just to run this example.
+4. To reproduce the documented load-test methodology, inspect and run the helper only against your authorized lab ALB after budget approval:
 
-### Part B — Performance and Resilience
+   ```bash
+   bash Performance/reproduce-q2.sh http://YOUR-ALB/query2.php baseline
+   bash Performance/reproduce-q2.sh http://YOUR-ALB/query2.php optimised
+   ```
 
-ApacheBench and curl were used to evaluate application response times, concurrent requests and caching behaviour. Auto Scaling activities and CloudWatch monitoring were also examined.
+   The helper is reconstructed, not the exact historical test command. The earlier peak script contains redacted placeholders and is not established as the final benchmark script. Complete modified PHP source is unavailable.
 
-Baseline and optimised performance results are provided in the separate submission evidence package.
+## Evidence and limitations
 
-### Part C — Security and Compliance
+- Selected baseline and optimized raw result copies are included; some identifiers were redacted. Unmodified originals are in the private evidence pack.
+- The private evidence pack includes 200 screenshots, two CloudTrail Event History exports and 11 original ALB gzip files (277,624 decoded log entries). These 213 files are intentionally excluded here because they can contain account, network and operational identifiers.
+- P2/K5 logs support the report but do not independently establish scaling-trigger timing or retention compliance. Original P3 raw database test files and modified PHP source were not recovered.
+- K6 timed restore and numerical RPO/RTO remain unverified; C4 complete tagging is unverified.
+- K7 JSON and K8 settings are proposed configurations, not deployment evidence.
+- Independent clean-start CloudFormation reproduction and the original baseline calculator share URL remain unverified/unavailable, respectively. The revised calculator URL is provided.
+- See the separately submitted report for the full traceability table, cost figures, PDPA discussion and lab budget limitations.
 
-Security measures included network access controls, private database access, credential management and AWS CloudTrail event monitoring.
+## Security and submission
 
-Certain administrative and recovery operations were restricted by AWS Learner Lab permissions. These limitations are documented in the technical report.
+Keep this repository private and invite the assessor. Do not commit credentials, private keys, or the original screenshots/audit logs. `Security_Review.txt` summarizes the earlier screening of the **private evidence pack**; it does not certify this repository or guarantee that all sensitive information was detected. `REPOSITORY_REVIEW.md` lists the redacted copies. Preserve original evidence in the separately submitted private ZIP. The report and 10-minute implementation video are separate submission items.
 
-### Part D — Cost Optimisation
-
-AWS Pricing Calculator was used to estimate infrastructure costs in the us-east-1 region. The cost analysis considers compute, database, networking, monitoring and storage services.
-
-Resource tagging and shutdown procedures were considered to reduce unnecessary expenditure.
-
-## 4. Repository Structure
-
-| File | Description |
-| --- | --- |
-| IaC/baseline-cloudformation.yaml | Baseline infrastructure template |
-| IaC/enhanced-cloudformation.yaml | Enhanced infrastructure template |
-| IaC/inventory-self-authored.yaml | Application-tier CloudFormation template |
-| Source/Countrydatadump.sql | Inventory database initialisation script |
-| README.md | Project documentation |
-
-## 5. Infrastructure as Code
-
-AWS CloudFormation was used to represent the infrastructure configuration.
-
-The application-tier template was validated and deployed through the AWS CLI.
-
-- Stack name: Inventory-IaC-Stack
-- Resource name: Inventory-IaC-ASG
-- Deployment status: CREATE_COMPLETE
-- Desired instance capacity during deployment: 0
-
-The zero-instance configuration demonstrated resource provisioning without launching additional EC2 instances.
-
-This deployment does not independently demonstrate the operation of the complete application.
-
-## 6. Template Validation
-
-The enhanced infrastructure template can be checked using:
-
-```bash
-aws cloudformation validate-template \
-  --template-body file://IaC/enhanced-cloudformation.yaml \
-  --region us-east-1
-```
-
-The application-tier template can be checked using:
-
-```bash
-aws cloudformation validate-template \
-  --template-body file://IaC/inventory-self-authored.yaml \
-  --region us-east-1
-```
-
-Deployment requires valid AWS credentials, appropriate permissions and the referenced AWS resources.
-
-## 7. Supporting Evidence
-
-The separate assignment submission package contains:
-
-- Implementation screenshots
-- Baseline and optimised performance results
-- Caching verification results
-- CloudTrail event history
-- CloudFormation deployment evidence
-- AWS cost estimation
-- Infrastructure templates
-- Database initialisation script
-
-## 8. Security and Limitations
-
-AWS credentials, private SSH keys and database passwords must not be committed to this repository.
-
-Raw audit logs and implementation screenshots are maintained separately because they may contain account-specific information.
-
-The repository contains infrastructure templates and the database initialisation script. It does not currently contain the complete PHP application source or executable performance testing scripts.
-
-Some infrastructure configurations depend on existing AWS Learner Lab resources and permissions.
-
-## 9. References
-
-- [AWS Documentation](https://docs.aws.amazon.com/)
-- [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/)
-- [Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/)
-- [Amazon RDS](https://docs.aws.amazon.com/rds/)
-- [AWS CloudTrail](https://docs.aws.amazon.com/cloudtrail/)
-- [AWS Pricing Calculator](https://calculator.aws/)
-
-## 10. Academic Purpose
-
-This repository supports the MAC5013 Cloud Computing final project at Sunway University. It documents the infrastructure configuration, implementation approach and evaluation of the AWS inventory application.
+No new AWS deployment, measurements, live repository push or verification of lecturer access were performed during this documentation update.
